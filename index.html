@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <title>Miner Ads</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">M</span><span>miner<span class="accent">ads</span></span></a>
+    <span class="status"><i></i> MVP</span>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">AD LIBRARY RESEARCH</p>
+      <h1>Encontre anúncios.<br><span class="muted">Encontre oportunidades.</span></h1>
+      <p class="sub">Pesquise ofertas na Biblioteca de Anúncios da Meta e organize os anúncios que merecem uma segunda olhada.</p>
+    </section>
+
+    <section class="panel search-panel">
+      <div class="section-head"><div><span class="step">01</span><h2>Nova pesquisa</h2></div><span class="tiny">META ADS LIBRARY</span></div>
+      <form id="search-form">
+        <label for="keyword">O que você quer garimpar?</label>
+        <div class="search-input"><span>⌕</span><input id="keyword" required placeholder="Ex.: receitas low carb, renda extra..." autocomplete="off"><button type="submit">Pesquisar ↗</button></div>
+        <div class="filters">
+          <div class="filter">
+            <label for="country">País</label>
+            <select id="country"><option value="BR">Brasil</option><option value="US">Estados Unidos</option><option value="PT">Portugal</option><option value="AR">Argentina</option><option value="MX">México</option></select>
+          </div>
+          <div class="filter">
+            <label for="days">Tempo mínimo ativo <strong id="days-value">30 dias</strong></label>
+            <input id="days" type="range" min="0" max="365" value="30" step="5">
+            <div class="range-labels"><span>Qualquer tempo</span><span>1 ano</span></div>
+          </div>
+        </div>
+        <p class="hint">A pesquisa abre os resultados oficiais da Meta em outra aba. O filtro de dias é uma referência para você avaliar os anúncios; a Meta não recebe esse filtro pela URL.</p>
+      </form>
+    </section>
+
+    <section class="notice">
+      <span class="notice-icon">i</span>
+      <div><strong>Transparência sobre a coleta</strong><p>Esta primeira versão não inventa resultados nem simula uma varredura. A Biblioteca pública da Meta abre diretamente. A coleta automática e a paginação em massa ainda dependem de uma fonte de dados autorizada e compatível com anúncios comerciais no Brasil.</p></div>
+    </section>
+
+    <section class="panel saved-panel">
+      <div class="section-head"><div><span class="step">02</span><h2>Meu garimpo</h2></div><span class="count" id="saved-count">0 salvos</span></div>
+      <form id="save-form" class="save-form">
+        <label for="ad-name">Salvar um anúncio encontrado</label>
+        <input id="ad-name" placeholder="Nome da oferta / anunciante" required>
+        <input id="ad-url" type="url" placeholder="Cole o link do anúncio na Meta" required>
+        <div class="save-row"><input id="ad-days" type="number" min="0" max="5000" placeholder="Dias ativo"><button type="submit" class="secondary">＋ Salvar anúncio</button></div>
+      </form>
+      <div id="saved-list" class="saved-list"><div class="empty"><span>◇</span><p>Nenhum anúncio salvo ainda.</p><small>Pesquise na Meta e guarde aqui os anúncios promissores.</small></div></div>
+    </section>
+    <footer>MINER ADS <span>•</span> Ferramenta independente de pesquisa</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
