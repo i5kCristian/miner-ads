@@ -10,13 +10,13 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#"><span class="brand-mark">M</span><span>miner<span class="accent">ads</span></span></a>
-    <span class="status"><i></i> MVP</span>
+    <span class="status"><i></i> COLETA ONLINE</span>
   </header>
   <main class="wrap">
     <section class="hero">
       <p class="eyebrow">AD LIBRARY RESEARCH</p>
       <h1>Encontre anúncios.<br><span class="muted">Encontre oportunidades.</span></h1>
-      <p class="sub">Pesquise ofertas na Biblioteca de Anúncios da Meta e organize os anúncios que merecem uma segunda olhada.</p>
+      <p class="sub">Garimpe anúncios públicos da Meta por palavra-chave, veja criativos, páginas, links e tempo de veiculação.</p>
     </section>
 
     <section class="panel search-panel">
@@ -35,8 +35,14 @@
             <div class="range-labels"><span>Qualquer tempo</span><span>1 ano</span></div>
           </div>
         </div>
-        <p class="hint">A pesquisa abre os resultados oficiais da Meta em outra aba. O filtro de dias é uma referência para você avaliar os anúncios; a Meta não recebe esse filtro pela URL.</p>
+        <p class="hint">A coleta é feita por um provedor externo conectado ao Miner Ads. A quantidade depende do que a Biblioteca disponibiliza para cada busca.</p>
       </form>
+    </section>
+
+    <section class="panel results-panel" id="results-panel" hidden>
+      <div class="section-head"><div><span class="step">02</span><h2>Resultados encontrados</h2></div><span class="count" id="results-count">0 anúncios</span></div>
+      <div id="results-list" class="results-list"></div>
+      <button id="load-more" class="secondary load-more" type="button" hidden>Carregar mais</button>
     </section>
 
     <section class="notice">
@@ -45,7 +51,7 @@
     </section>
 
     <section class="panel saved-panel">
-      <div class="section-head"><div><span class="step">02</span><h2>Meu garimpo</h2></div><span class="count" id="saved-count">0 salvos</span></div>
+      <div class="section-head"><div><span class="step">03</span><h2>Meu garimpo</h2></div><span class="count" id="saved-count">0 salvos</span></div>
       <form id="save-form" class="save-form">
         <label for="ad-name">Salvar um anúncio encontrado</label>
         <input id="ad-name" placeholder="Nome da oferta / anunciante" required>
