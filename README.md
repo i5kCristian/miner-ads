@@ -1,25 +1,42 @@
 # Miner Ads
 
-MVP mobile-first para pesquisar e organizar anúncios da Biblioteca de Anúncios da Meta.
+Aplicação mobile-first para garimpar anúncios públicos da Meta Ad Library.
 
-## O que já funciona
+## Como funciona
 
-- Pesquisa por palavra-chave, com seleção de país.
-- Atalho para abrir a pesquisa diretamente na Biblioteca oficial da Meta.
-- Controle de referência para tempo mínimo ativo (a Meta não aplica esse filtro pela URL).
-- Salvamento local de anúncios com nome, link e dias ativos.
-- Interface responsiva para celular.
+- Frontend responsivo para pesquisa por palavra-chave e país.
+- Backend Node/Express que chama um Actor do Apify no servidor.
+- Retorna anúncios Meta com criativo, texto, anunciante, datas e link da Biblioteca.
+- Filtro local por tempo mínimo de veiculação.
+- Bloqueio inicial de grandes anunciantes generalistas, mantendo anunciantes menores.
+- Favoritos salvos no navegador.
 
-## Limite importante desta versão
+## Provedor de dados
 
-Este MVP ainda não faz coleta automática, paginação em massa nem captura criativos. Ele não simula resultados. A próxima etapa é integrar uma fonte autorizada que realmente ofereça anúncios comerciais do Brasil, validar cobertura e só então implementar a coleta. A API oficial da Meta pode ter restrições de disponibilidade por tipo de anúncio, país e permissões; não se deve prometer cobertura integral sem teste.
+O backend usa o Actor `agenttoolworks/ad-library-scraper` no Apify. Ele pesquisa a Biblioteca pública da Meta, com paginação por datas, e informa limites/parciais no resumo da execução. O provedor informa preço por anúncio entregue e possui limitações próprias; não há garantia de cobertura integral de todos os anúncios.
 
-## Como testar
+## Deploy
 
-Abra `index.html` em um navegador ou publique o repositório com GitHub Pages. A pesquisa abre a Biblioteca oficial da Meta em uma nova aba. Os anúncios salvos ficam no armazenamento local do navegador/dispositivo.
+Este projeto precisa de um host Node (Railway ou equivalente). GitHub Pages não serve porque o projeto precisa de backend e segredo.
 
-## Arquivos
+1. Criar um serviço a partir deste repositório no Railway.
+2. Configurar a variável de ambiente `APIFY_TOKEN` com o token da conta Apify.
+3. Deploy usando `npm start`.
+4. Abrir a URL pública do serviço.
 
-- `index.html`: estrutura da interface.
-- `styles.css`: layout mobile-first.
-- `app.js`: pesquisa, filtro de referência e favoritos locais.
+O token fica no servidor e nunca deve ser colocado no frontend ou commitado no Git.
+
+## Desenvolvimento local
+
+```bash
+npm install
+APIFY_TOKEN=seu_token npm start
+```
+
+Abra `http://localhost:3000`.
+
+## Segurança e limites
+
+- A chave do Apify é lida somente de variável de ambiente.
+- A API limita cada consulta a no máximo 1.000 anúncios retornados pelo provedor.
+- Os resultados dependem da disponibilidade e das regras da Biblioteca da Meta e do Actor externo.
