@@ -58,7 +58,7 @@ $("search-form").addEventListener("submit",async e=>{
   $("results-panel").hidden=false;
   $("results-list").innerHTML='<div class="empty"><span>⌕</span><p>Buscando anúncios na Biblioteca da Meta...</p><small>Isso pode levar alguns segundos.</small></div>';
   try{
-    const response=await fetch("/api/search",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({query,country:$("country").value,maxResults:1000})});
+    const response=await fetch("/api/search",{method:"POST",cache:"no-store",headers:{"content-type":"application/json"},body:JSON.stringify({query,country:$("country").value,maxResults:1000})});
     const started=await response.json();
     if(!response.ok)throw new Error(started.error || "Não foi possível iniciar a pesquisa.");
     if(!started.jobId)throw new Error("O servidor não retornou o código da pesquisa.");
@@ -66,7 +66,7 @@ $("search-form").addEventListener("submit",async e=>{
     const deadline=Date.now()+8*60*1000;
     while(Date.now()<deadline){
       await new Promise(resolve=>setTimeout(resolve,3000));
-      const check=await fetch("/api/search/"+encodeURIComponent(started.jobId));
+      const check=await fetch("/api/search/"+encodeURIComponent(started.jobId),{cache:"no-store"});
       const status=await check.json();
       if(!check.ok)throw new Error(status.error || "A coleta falhou.");
       if(status.status==="complete"){data=status;break;}
