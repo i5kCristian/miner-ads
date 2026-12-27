@@ -60,7 +60,28 @@ app.post("/api/search", async (req, res) => {
     const dataResponse = await fetch(dataUrl);
     const items = await dataResponse.json();
     if (!dataResponse.ok || !Array.isArray(items)) return res.status(502).json({ error: "O provedor não entregou uma lista válida de anúncios." });
-    const ads = items.filter((item) => item.rowType === "ad" && item.platform === "meta");
+    // This Actor returns one dataset row per ad; it does not wrap rows in rowType="ad".
+    // Normalize the documented fields for the Miner Ads frontend.
+    const ads = items.map((item) => {
+      const firstShown = item.firstShown || item.firstShownAt || null;
+      const lastShown = item.lastShown || item.lastShownAt || null;
+      const images = Array.isArray(item.images) ? item.images : [];
+      const imageFromArray = images.find((image) => typeof image === "string") ||
+        images.map((image) => image && (image.originalImageUrl || image.resizedImageUrl || image.url)).find(Boolean);
+      const videoUrls = Array.isArray(item.videoUrls) ? item.videoUrls :
+        (item.videoUrl ? [item.videoUrl] : []);
+      return {
+        advertiserName: item.advertiserName || item.pageName || item.brandName || "Anunciante",
+        title: item.title || item.headline || "",
+        body: item.body || item.description || item.text || "",
+        imageUrl: item.imageUrl || item.image || imageFromArray || "",
+        previewUrl: item.previewUrl || item.thumbnailUrl || "",
+        videoUrls,
+        firstShown: typeof firstShown === "string" ? firstShown.slice(0, 10) : null,
+        lastShown: typeof lastShown === "string" ? lastShown.slice(0, 10) : null,
+        adLibraryUrl: item.adUrl || item.adLibraryUrl || item.url || ""
+      };
+    });
     res.json({ ads, count: ads.length, requested: maxResults, status: "complete", source: "Meta Ad Library via Apify" });
   } catch (error) {
     res.status(500).json({ error: "Falha ao consultar o provedor. Tente novamente.", detail: process.env.NODE_ENV === "development" ? error.message : undefined });
