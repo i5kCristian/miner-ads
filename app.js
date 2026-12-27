@@ -59,12 +59,23 @@ $("search-form").addEventListener("submit",async e=>{
   $("results-list").innerHTML='<div class="empty"><span>⌕</span><p>Buscando anúncios na Biblioteca da Meta...</p><small>Isso pode levar alguns segundos.</small></div>';
   try{
     const response=await fetch("/api/search",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({query,country:$("country").value,maxResults:1000})});
-    const data=await response.json();
-    if(!response.ok)throw new Error(data.error || "Não foi possível concluir a pesquisa.");
+    const started=await response.json();
+    if(!response.ok)throw new Error(started.error || "Não foi possível iniciar a pesquisa.");
+    if(!started.jobId)throw new Error("O servidor não retornou o código da pesquisa.");
+    let data=null;
+    const deadline=Date.now()+8*60*1000;
+    while(Date.now()<deadline){
+      await new Promise(resolve=>setTimeout(resolve,3000));
+      const check=await fetch("/api/search/"+encodeURIComponent(started.jobId));
+      const status=await check.json();
+      if(!check.ok)throw new Error(status.error || "A coleta falhou.");
+      if(status.status==="complete"){data=status;break;}
+      $("results-list").innerHTML='<div class="empty"><span>⌕</span><p>Garimpando anúncios...</p><small>A coleta continua no servidor. Pode levar alguns minutos.</small></div>';
+    }
+    if(!data)throw new Error("A coleta ainda está demorando. Tente novamente em instantes.");
     results=data.ads || []; visible=30;
     $("results-count").textContent=(data.count || 0)+" anúncios";
     renderResults();
-    if(data.status==="partial")$("results-list").insertAdjacentHTML("afterbegin",'<p class="hint">A coleta foi parcial: '+escapeHtml(data.reason || "limite do provedor")+'</p>');
   }catch(error){
     $("results-list").innerHTML='<div class="empty"><span>!</span><p>'+escapeHtml(error.message)+'</p><small>O servidor precisa estar publicado e configurado com a chave do provedor.</small></div>';
   }finally{button.disabled=false;button.textContent="Pesquisar ↗"}
